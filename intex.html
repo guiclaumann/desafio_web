@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle de Estacionamento</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/responsivo.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Controle de Estacionamento</h1>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showSection('cadastro')">Cadastrar Reserva</a></li>
+                <li><a href="#" onclick="showSection('listagem')">Listar Vagas</a></li>
+                <li><a href="#" onclick="showSection('veiculos')">Veículos Cadastrados</a></li>
+                <li><a href="#" onclick="showSection('admin')">Administrar Vagas</a></li>
+                <li><a href="#" onclick="showSection('backup')">Backup de Dados</a></li>
+            </ul>
+        </nav>
+
+        <section id="admin" class="section">
+            <h2>Administração de Vagas</h2>
+            
+            <div class="admin-vagas">
+                <h3>Adicionar Novas Vagas</h3>
+                <div class="form-inline">
+                    <div class="form-group">
+                        <label for="nova-vaga">Número da Vaga:</label>
+                        <input type="number" id="nova-vaga" min="1" required>
+                    </div>
+                    <button class="btn-adicionar" onclick="adicionarVaga()">Adicionar Vaga</button>
+                </div>
+            </div>
+            
+            <h3>Todas as Vagas do Sistema</h3>
+            <div id="admin-vagas-container" class="vagas-container"></div>
+        </section>
+
+        <section id="cadastro" class="section active">
+            <h2>Cadastro de Reserva</h2>
+            <form id="form-cadastro">
+
+                <div class="form-group">
+                    <label for="placa">Placa do veículo:</label>
+                    <input type="text" id="placa" name="placa" placeholder="Ex: ABC1D23" required>
+                    <div class="error" id="placa-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="proprietario">Nome do Proprietário:</label>
+                    <input type="text" id="proprietario" name="proprietario" placeholder="Ex: João" required>
+                    <div class="error" id="proprietario-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="apartamento">Número do Apartamento:</label>
+                    <input type="number" id="apartamento" name="apartamento" min="1" required>
+                    <div class="error" id="apartamento-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bloco">Bloco do Apartamento:</label>
+                    <input type="text" id="bloco" name="bloco" required>
+                    <div class="error" id="bloco-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modelo">Modelo do Veículo:</label>
+                    <input type="text" id="modelo" name="modelo" required>
+                    <div class="error" id="modelo-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cor">Cor do Veículo:</label>
+                    <input type="text" id="cor" name="cor" required>
+                    <div class="error" id="cor-error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vaga">Número da Vaga de Estacionamento:</label>
+                    <select id="vaga" name="vaga" required>
+                        <option value="">Selecione uma vaga</option>
+                    </select>
+                    <div class="error" id="vaga-error"></div>
+                </div>
+
+                <button type="submit">Salvar Reserva</button>
+            </form>
+        </section>
+
+        <section id="listagem" class="section">
+            <h2>Listagem de Vagas</h2>
+            
+            <div class="filtros">
+                <div class="filtro-item">
+                    <label for="filtro-status">Filtrar por status:</label>
+                    <select id="filtro-status" onchange="filtrarVagas()">
+                        <option value="todos">Todos</option>
+                        <option value="disponivel">Disponíveis</option>
+                        <option value="ocupada">Ocupadas</option>
+                    </select>
+                </div>
+                
+                <div class="filtro-item">
+                    <label for="filtro-vaga">Filtrar por número:</label>
+                    <input type="number" id="filtro-vaga" min="1" placeholder="Nº da vaga" oninput="filtrarVagas()">
+                </div>
+            </div>
+            
+            <div id="vagas-container" class="vagas-container"></div>
+        </section>
+
+        <section id="veiculos" class="section">
+            <h2>Veículos Cadastrados</h2>
+            
+            <div class="filtros">
+                <div class="filtro-item">
+                    <label for="filtro-placa">Filtrar por placa:</label>
+                    <input type="text" id="filtro-placa" placeholder="Digite a placa" oninput="filtrarVeiculos()">
+                </div>
+                
+                <div class="filtro-item">
+                    <label for="filtro-proprietario">Filtrar por proprietário:</label>
+                    <input type="text" id="filtro-proprietario" placeholder="Nome do proprietário" oninput="filtrarVeiculos()">
+                </div>
+            </div>
+            
+            <div id="container-veiculos">
+                <table class="tabela-veiculos">
+                    <thead>
+                        <tr>
+                            <th>Placa</th>
+                            <th>Proprietário</th>
+                            <th>Apartamento</th>
+                            <th>Bloco</th>
+                            <th>Modelo</th>
+                            <th>Cor</th>
+                            <th>Vaga</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-veiculos-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="backup" class="section">
+            <h2>Backup de Dados</h2>
+            
+            <div class="backup-section">
+                <h3>Exportar Dados</h3>
+                <p>Faça backup de todos os dados do sistema para um arquivo JSON.</p>
+                <div class="backup-buttons">
+                    <button class="btn-backup" onclick="exportarDados()">Exportar Dados</button>
+                </div>
+            </div>
+            
+            <div class="backup-section">
+                <h3>Importar Dados</h3>
+                <p>Restaurar dados a partir de um arquivo JSON previamente exportado.</p>
+                <div class="form-group">
+                    <label for="arquivo-backup">Selecionar arquivo de backup:</label>
+                    <input type="file" id="arquivo-backup" accept=".json">
+                </div>
+                <div class="backup-buttons">
+                    <button class="btn-backup" onclick="importarDados()">Importar Dados</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="modal-confirmacao" class="modal">
+        <div class="modal-content">
+            <h3>Cadastro realizado com sucesso!</h3>
+            <p>Os dados da reserva foram salvos no sistema.</p>
+            <button onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-exclusao" class="modal">
+        <div class="modal-content">
+            <h3>Confirmar Exclusão</h3>
+            <p id="texto-exclusao">Tem certeza que deseja excluir este veículo?</p>
+            <button onclick="confirmarExclusao()" class="btn-excluir">Sim, Excluir</button>
+            <button onclick="cancelarExclusao()">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/vagas.js"></script>
+    <script src="js/veiculos.js"></script>
+    <script src="js/backup.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

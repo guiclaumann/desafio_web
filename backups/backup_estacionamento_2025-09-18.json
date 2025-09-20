@@ -1,0 +1,20 @@
+{
+  "vagas": [
+    {
+      "numero": 1,
+      "disponivel": false,
+      "reserva": "aaa1234"
+    }
+  ],
+  "reservas": [
+    {
+      "placa": "aaa1234",
+      "proprietario": "GUI",
+      "apartamento": 403,
+      "bloco": "36",
+      "modelo": "ONIX",
+      "cor": "PRATA",
+      "vaga": 1
+    }
+  ]
+}
